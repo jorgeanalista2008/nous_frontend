@@ -1,0 +1,15 @@
+// Adaptado de plantilla_gs/src/views/apps/roles/RoleCards.tsx.
+import { Avatar, AvatarGroup, Box, Card, CardContent, Typography } from '@mui/material'
+
+type Props = { name: string; description: string; users: Array<{ id: string; fullName: string }>; totalUsers: number }
+export function RoleCard({ name, description, users, totalUsers }: Props) {
+  return <Card variant="outlined"><CardContent>
+    <Box sx={{ mb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Typography variant="body2">{totalUsers === 1 ? '1 usuario' : `${totalUsers} usuarios`}</Typography>
+      <AvatarGroup max={4} sx={{ '& .MuiAvatar-root': { width: 32, height: 32, fontSize: '0.875rem' } }}>
+        {users.map(user => <Avatar key={user.id} alt={user.fullName} sx={{ bgcolor: 'primary.light' }}>{user.fullName.trim().charAt(0).toUpperCase()}</Avatar>)}
+      </AvatarGroup>
+    </Box>
+    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}><Box sx={{ display: 'flex', alignItems: 'flex-start', flexDirection: 'column' }}><Typography component="h2" variant="h6">{name}</Typography><Typography variant="body2" color="text.secondary">{description}</Typography></Box></Box>
+  </CardContent></Card>
+}
