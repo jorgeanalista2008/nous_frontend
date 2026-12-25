@@ -1,3 +1,4 @@
+import { useLanguage } from '@/i18n/LanguageContext'
 import Head from 'next/head'
 import Link from 'next/link'
 import type { GetServerSideProps } from 'next'
@@ -29,7 +30,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res }
   } catch { res.statusCode = 503; return { props: { user: null, unavailable: true } } }
 }
 export default function Home({ user, unavailable, platformAdmin, companies = [], referenceDate, licenseWarnings = 0, licenseWarningUnavailable }: Props) {
-  return <><Head><title>Inicio | Nous</title></Head><WorkspaceLayout user={user} menus={user?.menus} platformAdmin={platformAdmin}>
-    {unavailable ? <Alert severity="error">No se pudo comprobar tu sesión. Revisa la conexión e inténtalo de nuevo.</Alert> : platformAdmin && referenceDate ? <Box>{licenseWarningUnavailable ? <Alert severity="warning" sx={{ mb: 3 }}>No se pudo consultar el estado de las licencias.</Alert> : licenseWarnings > 0 && <Alert severity="warning" sx={{ mb: 3 }} action={<Button component={Link} href="/platform/licenses" size="small">Ver licencias</Button>}>{licenseWarnings === 1 ? 'Hay una empresa con licencia en gracia, vencida o suspendida.' : `Hay ${licenseWarnings} empresas con licencias en gracia, vencidas o suspendidas.`}</Alert>}<PlatformOverview companies={companies} userName={user?.full_name || 'usuario'} referenceDate={referenceDate} /></Box> : <Card><CardContent><Typography variant="h6">Hola, {user?.full_name}</Typography><Typography variant="body2" color="text.secondary">Selecciona una opción del menú para comenzar.</Typography></CardContent></Card>}
+  const { t: translate } = useLanguage()
+  return <><Head><title>{translate("Inicio | Nous")}</title></Head><WorkspaceLayout user={user} menus={user?.menus} platformAdmin={platformAdmin}>
+    {unavailable ? <Alert severity="error">{translate("No se pudo comprobar tu sesión. Revisa la conexión e inténtalo de nuevo.")}</Alert> : platformAdmin && referenceDate ? <Box>{licenseWarningUnavailable ? <Alert severity="warning" sx={{ mb: 3 }}>{translate("No se pudo consultar el estado de las licencias.")}</Alert> : licenseWarnings > 0 && <Alert severity="warning" sx={{ mb: 3 }} action={<Button component={Link} href="/platform/licenses" size="small">{translate("Ver licencias")}</Button>}>{licenseWarnings === 1 ? translate("Hay una empresa con licencia en gracia, vencida o suspendida.") : translate('{count} empresas con licencias en gracia, vencidas o suspendidas.', { count: licenseWarnings })}</Alert>}<PlatformOverview companies={companies} userName={user?.full_name || translate('usuario')} referenceDate={referenceDate} /></Box> : <Card><CardContent><Typography variant="h6">{"" + translate("Hola,") + " "}{user?.full_name}</Typography><Typography variant="body2" color="text.secondary">{translate("Selecciona una opción del menú para comenzar.")}</Typography></CardContent></Card>}
   </WorkspaceLayout></>
 }

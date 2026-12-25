@@ -1,13 +1,20 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Variable.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
 html, body, #__next { min-height: 100%; margin: 0; }
 * { box-sizing: border-box; }
 .workspace { min-height: 100vh; display: grid; grid-template-columns: 260px minmax(0, 1fr); }
 .workspace-main { min-width: 0; }
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 899.95px) {
-  .workspace { grid-template-columns: 1fr; }
-}
-@media (max-width: 700px) {
-  .areas { grid-template-columns: 1fr; }
-}
-a { color: var(--nous-link-color, #804bdf); text-decoration: none; }
+a { color: var(--nous-link-color, #1936F5); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--nous-focus-color, #1936F5); outline-offset: 2px; }
+@media (max-width: 899.95px) { .workspace { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .areas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

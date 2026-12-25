@@ -1,12 +1,23 @@
 import { useState } from 'react'
-import { Box, Typography } from '@mui/material'
+import { Box, Typography, useTheme } from '@mui/material'
 import type { CompanyBranding } from '@/lib/auth'
+import { nousTokens } from '@/theme/tokens'
 
-export function Brand({ branding }: { branding?: CompanyBranding }) {
+/** Identidad base de NOUS, conservando el logo personalizado de cada empresa. */
+export function Brand({ branding, compact = false, inverse = false }: { branding?: CompanyBranding; compact?: boolean; inverse?: boolean }) {
   const [failedUrl, setFailedUrl] = useState('')
-  const logoUrl = branding?.has_logo ? `/api/auth/company-logo?v=${encodeURIComponent(branding.logo_version || '')}` : ''
-  return <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minHeight: 32, minWidth: 0 }}>
-    {logoUrl && logoUrl !== failedUrl ? <Box component="img" src={logoUrl} alt="" onError={() => setFailedUrl(logoUrl)} sx={{ maxWidth: 78, maxHeight: 42, objectFit: 'contain' }} /> : <Box component="svg" aria-hidden="true" viewBox="0 0 30 24" sx={{ width: 32, height: 28, flexShrink: 0, color: 'primary.main' }}><path fill="currentColor" d="M0 3.6a2 2 0 0 1 3-1.7L15 9.2l12-7.3a2 2 0 0 1 3 1.7v17.8a2 2 0 0 1-3 1.7l-3.3-2a2 2 0 0 1-1-1.7v-6.7L15 17.2l-7.7-4.5v6.7a2 2 0 0 1-1 1.7l-3.3 2a2 2 0 0 1-3-1.7z" style={{ color: 'inherit' }} /><path fill="#fff" fillOpacity=".25" d="M3 1.9 15 9.2v8L0 8.6v-5a2 2 0 0 1 3-1.7Z"/></Box>}
-    <Typography component="span" sx={{ fontSize: 18, fontWeight: 600, letterSpacing: '.2px', color: 'text.primary', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{branding?.company_name || 'Nous'}</Typography>
+  const theme = useTheme()
+  const logoUrl = branding?.has_logo ? '/api/auth/company-logo?v=' + encodeURIComponent(branding.logo_version || '') : ''
+  const showLogo = !!logoUrl && logoUrl !== failedUrl
+  const lightMark = inverse || theme.palette.mode === 'dark'
+  return <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minHeight: 40, minWidth: 0 }} title={branding?.company_name || 'NOUS'}>
+    {showLogo ? <Box component="img" src={logoUrl} alt={branding?.company_name || 'NOUS'} onError={() => setFailedUrl(logoUrl)} sx={{ display: 'block', maxWidth: compact ? 48 : 72, maxHeight: 38, objectFit: 'contain' }} /> : <Box component="span" aria-label="NOUS" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, flexShrink: 0 }}>
+      <svg aria-hidden="true" width="36" height="34" viewBox="0 0 52 48" xmlns="http://www.w3.org/2000/svg">
+        <path fill={lightMark ? '#FFFFFF' : nousTokens.brand.black} d="M12 0h24c6.6 0 10 3.6 10 10v8H33c-7 0-11 4-11 11v5c0 5.4-3.1 8-8 8h-4C3.6 42 0 38.4 0 32V12C0 4.5 4.5 0 12 0Z" />
+        <path fill={nousTokens.brand.primary} stroke={lightMark ? '#FFFFFF' : 'none'} strokeWidth="1.25" d="M35 23h9c5 0 8 3 8 8v8c0 5-3 8-8 8H26V32c0-5.8 3.2-9 9-9Z" />
+      </svg>
+      {!compact && <Typography component="span" aria-hidden="true" sx={{ fontSize: 20, fontWeight: 800, letterSpacing: '.18em', color: inverse ? '#FFFFFF' : 'text.primary', lineHeight: 1 }}>NOUS</Typography>}
+    </Box>}
+    {!compact && branding?.company_name && <Typography component="span" variant="body2" sx={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'text.secondary' }}>{branding.company_name}</Typography>}
   </Box>
 }

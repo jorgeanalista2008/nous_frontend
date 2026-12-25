@@ -1,8 +1,10 @@
+import { useLanguage } from '@/i18n/LanguageContext'
 import { useState, type FormEvent } from 'react'
 import { Alert, Box, Button, MenuItem, TextField } from '@mui/material'
 import { useRouter } from 'next/router'
 
 export function LoginForm() {
+  const { t: translate } = useLanguage()
   const router = useRouter()
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
@@ -22,10 +24,10 @@ export function LoginForm() {
     finally { setPending(false) }
   }
   return <Box component="form" onSubmit={submit} sx={{ display: 'grid', gap: 2.5 }}>
-    {error && <Alert severity="error" role="alert">{error}</Alert>}
-    <TextField label="Correo o usuario" autoComplete="username" required fullWidth value={identifier} onChange={e => { setIdentifier(e.target.value); setCompanies([]); setTenant('') }} />
-    <TextField label="Contraseña" type="password" autoComplete="current-password" required fullWidth value={password} onChange={e => { setPassword(e.target.value); setCompanies([]); setTenant('') }} />
-    {companies.length > 0 && <TextField select label="Empresa" required value={tenant} onChange={e => setTenant(e.target.value)} fullWidth helperText="Selecciona la empresa a la que quieres ingresar.">{companies.map(company => <MenuItem key={company.id} value={company.id}>{company.name}</MenuItem>)}</TextField>}
-    <Button type="submit" variant="contained" size="large" disabled={pending}>{pending ? 'Ingresando…' : 'Iniciar sesión'}</Button>
+    {error && <Alert severity="error" role="alert">{translate(error)}</Alert>}
+    <TextField label={translate("Correo o usuario")} autoComplete="username" required fullWidth value={identifier} onChange={e => { setIdentifier(e.target.value); setCompanies([]); setTenant('') }} />
+    <TextField label={translate("Contraseña")} type="password" autoComplete="current-password" required fullWidth value={password} onChange={e => { setPassword(e.target.value); setCompanies([]); setTenant('') }} />
+    {companies.length > 0 && <TextField select label={translate("Empresa")} required value={tenant} onChange={e => setTenant(e.target.value)} fullWidth helperText={translate("Selecciona la empresa a la que quieres ingresar.")}>{companies.map(company => <MenuItem key={company.id} value={company.id}>{company.name}</MenuItem>)}</TextField>}
+    <Button type="submit" variant="contained" size="large" disabled={pending}>{pending ? translate("Ingresando…") : translate("Iniciar sesión")}</Button>
   </Box>
 }
