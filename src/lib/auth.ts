@@ -1,7 +1,8 @@
 import type { IncomingMessage } from 'http'
 import type { MenuItem } from '@/lib/navigation'
 
-export type SessionUser = { id: string; email: string; full_name: string; tenant_id: string; role: { name: string }; menus: MenuItem[]; module_access: Record<string, { read: boolean; write: boolean; delete: boolean; permission_codes: string[] }> }
+export type CompanyBranding = { company_name: string | null; primary_color: string | null; secondary_color: string | null; has_logo: boolean; logo_version: string | null }
+export type SessionUser = { branding?: CompanyBranding;  id: string; email: string; full_name: string; tenant_id: string; role: { name: string }; menus: MenuItem[]; module_access: Record<string, { read: boolean; write: boolean; delete: boolean; permission_codes: string[] }> }
 const backend = process.env.BACKEND_URL || 'http://localhost:3000'
 export const cookieName = 'nous_session'
 

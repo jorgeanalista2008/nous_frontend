@@ -25,3 +25,7 @@ Los componentes se organizan en `atoms`, `molecules`, `organisms` y `templates`.
 El menú usa el árbol visible que devuelve `GET /auth/me` para la sesión. Los enlaces solo se activan para páginas ya implementadas; las demás entradas se muestran como pendientes. Si no existen asignaciones se muestra un estado vacío. La autorización de cada operación sigue siendo responsabilidad del backend.
 
 Para validar el filtrado y las rutas: `docker compose run --rm --no-deps frontend node --test test/navigation.test.cjs`.
+
+## Avance del proyecto
+
+Consulta [Avance de desarrollo](docs/AVANCE_DESARROLLO.md) para conocer las pantallas implementadas y sus límites actuales.

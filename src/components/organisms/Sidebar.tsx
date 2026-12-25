@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Box, ButtonBase, Collapse, Typography } from '@mui/material'
+import type { CompanyBranding } from '@/lib/auth'
 import { Brand } from '@/components/atoms/Brand'
 import { NavigationItem } from '@/components/molecules/NavigationItem'
 import { implementedRoute, visibleMenus, type MenuItem } from '@/lib/navigation'
@@ -20,11 +21,11 @@ function MenuBranch({ item, depth, onNavigate }: BranchProps) {
   </Box>
 }
 
-type Props = { menus?: MenuItem[]; onNavigate?: () => void; platformAdmin?: boolean; currentPage?: string }
-export function Sidebar({ menus, onNavigate, platformAdmin = false, currentPage = '/' }: Props) {
+type Props = { menus?: MenuItem[]; onNavigate?: () => void; platformAdmin?: boolean; currentPage?: string; branding?: CompanyBranding }
+export function Sidebar({ menus, onNavigate, platformAdmin = false, currentPage = '/', branding }: Props) {
   const items = visibleMenus(menus)
   return <Box component="aside" className="sidebar" sx={{ bgcolor: 'background.default', pt: 3, pr: 1, pb: 3, width: 260, minHeight: '100vh' }}>
-    <Box sx={{ px: 3 }}><Brand /></Box>
+    <Box sx={{ px: 3 }}><Brand branding={branding} /></Box>
     <Typography variant="overline" component="p" sx={{ color: 'text.secondary', mt: 5, mb: 1, px: 3, letterSpacing: '.1em' }}>Espacio de trabajo</Typography>
     <Box component="nav" aria-label="Navegación principal">
       <NavigationItem label="Inicio" icon="view-dashboard-outline" href="/" active={currentPage === "/"} onNavigate={onNavigate} />

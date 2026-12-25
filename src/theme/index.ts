@@ -1,9 +1,16 @@
 import { createTheme } from '@mui/material/styles'
+import type { CompanyBranding } from '@/lib/auth'
 
 // Valores de la paleta y tipografía de plantilla_gs/src/@core/theme.
-export const theme = createTheme({
+export function createCompanyTheme(branding?: CompanyBranding) {
+  const valid = (value: string | null | undefined) => value && /^#[0-9a-f]{6}$/i.test(value) ? value : undefined
+  const primary = valid(branding?.primary_color)
+  const secondary = valid(branding?.secondary_color)
+  return createTheme({
   palette: {
-    primary: { main: '#9155FD', light: '#9E69FD', dark: '#804BDF' },
+    primary: primary ? { main: primary } : { main: '#9155FD', light: '#9E69FD', dark: '#804BDF' },
+    ...(secondary ? { secondary: { main: secondary } } : {}),
+    contrastThreshold: 4.5,
     success: { main: '#56CA00' }, warning: { main: '#FFB400' }, info: { main: '#16B1FF' },
     background: { default: '#F4F5FA', paper: '#ffffff' },
     text: { primary: 'rgba(58, 53, 65, 0.87)', secondary: 'rgba(58, 53, 65, 0.6)' },
@@ -21,3 +28,6 @@ export const theme = createTheme({
     MuiCardContent: { styleOverrides: { root: { padding: '20px', '&:last-child': { paddingBottom: '20px' } } } }
   }
 })
+}
+
+export const theme = createCompanyTheme()
